@@ -1,1 +1,320 @@
-<h1>Hello World
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>深色簡約範本</title>
+
+  <!-- 基本重置與變數 -->
+  <style>
+    :root{
+      --bg:#0f1115;
+      --panel:#14161a;
+      --muted:#9aa3b2;
+      --accent:#7c9cff;
+      --accent-2:#66e0b8;
+      --text:#e6eef8;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --max-w:1000px;
+      --gap:18px;
+    }
+
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#0b0d10 80%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:36px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    /* container */
+    .wrap{
+      width:100%;
+      max-width:var(--max-w);
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .wrap{grid-template-columns:1fr; padding-bottom:60px;}
+      aside{order:2}
+    }
+
+    /* main panel */
+    .panel{
+      background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.02));
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px);
+    }
+
+    header.site-head{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo{
+      width:52px;
+      height:52px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent), #4e6bff 60%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#031027;
+      box-shadow: 0 6px 18px rgba(79,98,255,0.18);
+      flex:0 0 52px;
+    }
+    .site-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .site-title .title{font-size:18px; font-weight:600}
+    .site-title .subtitle{font-size:13px; color:var(--muted)}
+
+    /* actions */
+    .actions{
+      margin-left:auto;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      transition: all .18s ease;
+      backdrop-filter: blur(4px);
+    }
+    .btn:hover{ transform:translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.45) }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent), var(--accent-2));
+      color:#041124;
+      border: none;
+      box-shadow: 0 8px 30px rgba(92,122,255,0.16);
+    }
+    .muted{ color:var(--muted); font-size:14px }
+
+    /* content items */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:16px;
+      margin-bottom:14px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    h1{margin:0 0 10px 0; font-size:20px}
+    p{margin:0 0 12px 0; color:var(--muted)}
+
+    .row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    /* simple list / links */
+    .list{
+      display:grid;
+      gap:10px;
+      margin-top:8px;
+    }
+    a.item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      color:var(--text);
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.02);
+      transition:transform .15s ease, background .15s ease;
+    }
+    a.item:hover{ transform:translateY(-4px); background: rgba(255,255,255,0.028) }
+
+    /* aside */
+    aside{
+      position:relative;
+    }
+    .profile{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .avatar{
+      width:64px;
+      height:64px;
+      border-radius:14px;
+      background:linear-gradient(180deg,#2540a7 0%, #6b9bff 100%);
+      display:flex; align-items:center; justify-content:center; font-weight:700; color:#041124;
+      box-shadow: 0 10px 30px rgba(44,72,255,0.12);
+    }
+
+    .small{font-size:13px; color:var(--muted)}
+
+    /* footer small */
+    .foot{
+      margin-top:18px;
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    /* return top button */
+    .to-top{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      background:rgba(255,255,255,0.04);
+      border-radius:12px;
+      padding:8px 10px;
+      border:1px solid rgba(255,255,255,0.03);
+      cursor:pointer;
+      color:var(--text);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 25px rgba(2,6,23,0.6);
+    }
+    .to-top.hidden{ display:none }
+
+    /* accessibility focus */
+    :focus{ outline:2px dashed rgba(124,156,255,0.35); outline-offset:4px; border-radius:8px }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 主內容 -->
+    <main class="panel" id="top">
+      <header class="site-head">
+        <div class="logo">DM</div>
+        <div class="site-title">
+          <div class="title">深色・簡約範本</div>
+          <div class="subtitle">清爽、易讀、可直接修改</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="lightToggle" aria-pressed="false" title="切換亮色（示意）">亮/暗</button>
+          <button class="btn primary" id="cta">主要按鈕</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h1>歡迎</h1>
+        <p>這是一個深色調的極簡網頁範本，包含常見元件與可直接修改的 CSS 變數。把它貼到 <code>index.html</code> 就能立刻使用。</p>
+
+        <div class="row" style="margin-top:12px">
+          <div style="flex:1">
+            <div class="small">快速說明</div>
+            <ul style="color:var(--muted); margin:8px 0 0 18px">
+              <li>使用 CSS 變數控制顏色與圓角</li>
+              <li>響應式：小尺寸會改為單欄佈局</li>
+              <li>輕量 JS：提供按鈕互動與回頂功能</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h1>最近活動</h1>
+        <div class="list">
+          <a class="item" href="#" role="button">
+            <span>設計稿 v1</span>
+            <span class="small">2 天前</span>
+          </a>
+          <a class="item" href="#" role="button">
+            <span>測試部署</span>
+            <span class="small">11 小時前</span>
+          </a>
+          <a class="item" href="#" role="button">
+            <span>內容更新</span>
+            <span class="small">剛剛</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="helpHeading">
+        <h1 id="helpHeading">說明</h1>
+        <p>想要修改主色只要在 <code>:root</code> 裡調整 <code>--accent</code> 和 <code>--accent-2</code>；要改版型或字級也只要改變變數或 panel 的 padding。</p>
+      </section>
+    </main>
+
+    <!-- 側欄 -->
+    <aside class="panel">
+      <div class="card profile" style="margin-bottom:12px">
+        <div class="avatar">D</div>
+        <div>
+          <div style="font-weight:700">你的名字</div>
+          <div class="small">設計師 • 前端愛好者</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="small">快速連結</div>
+        <div class="list" style="margin-top:10px">
+          <a class="item" href="#">作品集</a>
+          <a class="item" href="#">關於我</a>
+          <a class="item" href="#">聯絡</a>
+        </div>
+      </div>
+
+      <div class="card foot" style="margin-top:14px">
+        © <span id="year"></span> 深色範本
+      </div>
+    </aside>
+  </div>
+
+  <button class="to-top hidden" id="toTop" aria-label="回到最上方">↑</button>
+
+  <!-- 簡單互動腳本 -->
+  <script>
+    // 更新年份
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 回到頂端
+    const toTopBtn = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 220) toTopBtn.classList.remove('hidden');
+      else toTopBtn.classList.add('hidden');
+    });
+    toTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // 按鈕互動示意（可拓展為真正的亮/暗主題）
+    const lightToggle = document.getElementById('lightToggle');
+    let alt = false;
+    lightToggle.addEventListener('click', () => {
+      alt = !alt;
+      document.documentElement.style.setProperty('--accent', alt ? '#ffd66b' : '#7c9cff');
+      document.documentElement.style.setProperty('--accent-2', alt ? '#ff9b6b' : '#66e0b8');
+      lightToggle.setAttribute('aria-pressed', String(alt));
+    });
+
+    // 主要按鈕簡單反饋
+    document.getElementById('cta').addEventListener('click', (e) => {
+      e.currentTarget.textContent = '已點擊 ✓';
+      setTimeout(() => e.currentTarget.textContent = '主要按鈕', 1400);
+    });
+  </script>
+</body>
+</html>
